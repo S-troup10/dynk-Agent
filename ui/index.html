@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYNK — AI Shopping Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="chat">
+
+  <!-- ═══════════════════════════ Setup Overlay ═══════════════════════════ -->
+  <div class="setup-overlay hidden" id="setupOverlay">
+    <div class="setup-card">
+      <div class="setup-icon">🛍️</div>
+      <h1 class="setup-title">Welcome to DYNK</h1>
+      <p class="setup-sub">
+        Your privacy-first AI shopping agent. To get started, enter your free
+        Groq API key. Your key is stored only on your machine.
+      </p>
+      <form id="setupForm">
+        <div class="form-group">
+          <label class="form-label" for="apiKeyInput">Groq API Key</label>
+          <input
+            class="form-input"
+            id="apiKeyInput"
+            type="password"
+            placeholder="gsk_..."
+            autocomplete="off"
+            required
+          >
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:20px;text-align:left;">
+          Get a free key at
+          <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a>
+          — no credit card needed.
+        </p>
+        <button class="btn btn-primary" id="setupSubmitBtn" type="submit">
+          Connect DYNK
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ App Shell ═══════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🛍️</div>
+        <div>
+          <div class="logo-text">DYNK</div>
+          <div class="logo-sub">Shopping Agent</div>
+        </div>
+      </div>
+
+      <!-- Primary nav -->
+      <button class="nav-item active" id="newChatBtn">
+        <span class="nav-icon">✦</span>
+        New Chat
+      </button>
+      <a class="nav-item" href="/">
+        <span class="nav-icon">💬</span>
+        Chat
+      </a>
+      <a class="nav-item" href="/history">
+        <span class="nav-icon">📋</span>
+        History
+      </a>
+      <a class="nav-item" href="/settings">
+        <span class="nav-icon">⚙️</span>
+        Settings
+      </a>
+
+      <!-- Recent chats label -->
+      <div class="sidebar-label">Recent</div>
+      <div class="recent-item">Find wireless earbuds under $50</div>
+      <div class="recent-item">Compare standing desks</div>
+      <div class="recent-item">Best noise-cancelling headphones</div>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <div class="nav-item" style="cursor:default;opacity:0.6;">
+          <span class="nav-icon">🔒</span>
+          <span style="font-size:0.78rem;">Privacy-first · All local</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Area ────────────────────────────────────────────────────── -->
+    <main class="main-area">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div class="topbar-title">DYNK Agent</div>
+        <div class="topbar-status">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusLabel">Connecting...</span>
+        </div>
+      </div>
+
+      <!-- Chat container -->
+      <div class="chat-container" id="chatContainer">
+
+        <!-- Welcome screen (hidden once user sends first message) -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-avatar">🛍️</div>
+          <h2 class="welcome-title">Hey, I'm DYNK</h2>
+          <p class="welcome-sub">
+            Your personal AI shopping assistant. Tell me what you need — I'll find
+            the best options, compare prices, and order for you. Privately.
+          </p>
+
+          <div class="suggestion-chips">
+            <div class="chip">Find me wireless earbuds under $50</div>
+            <div class="chip">Best laptop for coding under $1000</div>
+            <div class="chip">Compare standing desks</div>
+            <div class="chip">Noise-cancelling headphones</div>
+            <div class="chip">Coffee maker recommendations</div>
+            <div class="chip">Gaming mouse for large hands</div>
+          </div>
+        </div>
+
+      </div><!-- /chat-container -->
+
+      <!-- Input area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            class="input-box"
+            id="chatInput"
+            placeholder="Ask DYNK to find, compare or order anything…"
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">
+          DYNK runs 100% locally · Your data never leaves your machine
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /app-shell -->
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYNK — History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .history-main { max-width: 860px; margin: 0 auto; padding: 40px 32px 80px; }
+    .history-header { margin-bottom: 32px; }
+    .history-header h1 { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); margin: 0 0 6px; }
+    .history-header p  { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      backdrop-filter: blur(12px);
+    }
+    .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-mono); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Insights panel */
+    .insights-panel {
+      background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08));
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .insights-title { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+    .insight-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.875rem; color: var(--text-secondary); }
+    .insight-item:last-child { margin-bottom: 0; }
+    .insight-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* Controls */
+    .history-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .history-count { font-size: 0.85rem; color: var(--text-muted); }
+    .danger-btn {
+      background: transparent;
+      border: 1px solid rgba(248,113,113,0.35);
+      color: #f87171;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: var(--font-sans);
+    }
+    .danger-btn:hover { background: rgba(248,113,113,0.1); border-color: #f87171; }
+
+    /* Order cards */
+    .order-list { display: flex; flex-direction: column; gap: 10px; }
+    .order-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.18s;
+    }
+    .order-card:hover { border-color: rgba(99,102,241,0.3); }
+    .order-icon { font-size: 1.5rem; flex-shrink: 0; width: 40px; text-align: center; }
+    .order-info { flex: 1; min-width: 0; }
+    .order-name { font-weight: 600; color: var(--text-primary); font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .order-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+    .order-price { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); font-size: 0.95rem; flex-shrink: 0; }
+    .order-status {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .status-placed   { background: rgba(74,222,128,0.15); color: #4ade80; }
+    .status-pending  { background: rgba(251,191,36,0.15);  color: #fbbf24; }
+    .status-cancelled{ background: rgba(248,113,113,0.15); color: #f87171; }
+    .order-delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .order-delete-btn:hover { color: #f87171; background: rgba(248,113,113,0.1); }
+
+    .reorder-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: white;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s;
+      font-family: var(--font-sans);
+      flex-shrink: 0;
+    }
+    .reorder-btn:hover { opacity: 0.85; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 16px; }
+    .empty-state p { font-size: 0.9rem; }
+
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .history-main { padding: 24px 16px 60px; }
+    }
+  </style>
+</head>
+<body data-page="history">
+
+  <div class="app-shell settings-shell">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🛍️</div>
+        <div>
+          <div class="logo-text">DYNK</div>
+          <div class="logo-sub">Shopping Agent</div>
+        </div>
+      </div>
+
+      <a class="nav-item" href="/">
+        <span class="nav-icon">💬</span>
+        Chat
+      </a>
+      <a class="nav-item" href="/">
+        <span class="nav-icon">✦</span>
+        New Chat
+      </a>
+      <a class="nav-item active" href="/history">
+        <span class="nav-icon">📋</span>
+        History
+      </a>
+      <a class="nav-item" href="/settings">
+        <span class="nav-icon">⚙️</span>
+        Settings
+      </a>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer">
+        <div class="nav-item" style="cursor:default;opacity:0.6;">
+          <span class="nav-icon">🔒</span>
+          <span style="font-size:0.78rem;">Privacy-first · All local</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── History Main ──────────────────────────────────────────────────────── -->
+    <main class="main-area" style="overflow-y:auto;">
+      <div class="history-main">
+
+        <div class="history-header">
+          <h1>Order History</h1>
+          <p>All data stored locally on your machine. Delete anything at any time.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statSpent">—</div>
+            <div class="stat-label">Total Spent</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAvg">—</div>
+            <div class="stat-label">Avg Order</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statRetailer">—</div>
+            <div class="stat-label">Top Retailer</div>
+          </div>
+        </div>
+
+        <!-- Insights (patterns) -->
+        <div class="insights-panel" id="insightsPanel" style="display:none;">
+          <div class="insights-title">✦ DYNK has learned your habits</div>
+          <div id="insightsList"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="history-controls">
+          <span class="history-count" id="historyCount"></span>
+          <button class="danger-btn" id="clearAllBtn">Clear All History</button>
+        </div>
+
+        <!-- Order list -->
+        <div class="order-list" id="orderList">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>Loading your order history...</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

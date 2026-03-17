@@ -1,0 +1,14 @@
+{
+  "agent_name": "DYNK",
+  "privacy": {
+    "share_real_name": false,
+    "share_address": false,
+    "remember_purchases": true,
+    "learn_patterns": true
+  },
+  "spending_limits": {
+    "per_transaction": 100,
+    "daily": 300
+  },
+  "default_payment": null
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYNK — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="settings">
+
+  <div class="app-shell settings-shell">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🛍️</div>
+        <div>
+          <div class="logo-text">DYNK</div>
+          <div class="logo-sub">Shopping Agent</div>
+        </div>
+      </div>
+
+      <a class="nav-item" href="/">
+        <span class="nav-icon">💬</span>
+        Chat
+      </a>
+      <a class="nav-item" href="/">
+        <span class="nav-icon">✦</span>
+        New Chat
+      </a>
+      <a class="nav-item" href="/history">
+        <span class="nav-icon">📋</span>
+        History
+      </a>
+      <a class="nav-item active" href="/settings">
+        <span class="nav-icon">⚙️</span>
+        Settings
+      </a>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-footer">
+        <div class="nav-item" style="cursor:default;opacity:0.6;">
+          <span class="nav-icon">🔒</span>
+          <span style="font-size:0.78rem;">Privacy-first · All local</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Settings Main ────────────────────────────────────────────────── -->
+    <main class="main-area" style="overflow-y:auto;">
+      <div class="settings-main">
+
+        <div class="settings-header">
+          <h1>Settings</h1>
+          <p>Control how DYNK behaves, what it remembers, and how it protects your privacy.</p>
+        </div>
+
+        <!-- ── Privacy Section ─────────────────────────────────────────── -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <span class="settings-section-icon">🔒</span>
+            <div>
+              <div class="settings-section-title">Privacy Controls</div>
+              <div class="settings-section-sub">All data stays on your machine</div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Share Real Name with Retailers</div>
+              <div class="settings-row-desc">When off, DYNK uses a privacy alias instead of your real name</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggleShareName">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Share Real Address</div>
+              <div class="settings-row-desc">When off, DYNK routes deliveries through a privacy-preserving address</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggleShareAddress">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Remember Purchase History</div>
+              <div class="settings-row-desc">Store a local record of past orders to improve recommendations</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggleRememberPurchases" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Learn Spending Patterns</div>
+              <div class="settings-row-desc">DYNK learns which retailers and price ranges you prefer locally</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggleLearnPatterns" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ── Spending Limits Section ──────────────────────────────────── -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <span class="settings-section-icon">💰</span>
+            <div>
+              <div class="settings-section-title">Spending Limits</div>
+              <div class="settings-section-sub">DYNK will refuse orders that exceed these limits</div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Per Transaction Limit</div>
+              <div class="settings-row-desc">Maximum allowed for any single purchase</div>
+            </div>
+            <div class="limit-input-group">
+              <span class="limit-currency">$</span>
+              <input class="limit-input" id="limitPerTx" type="number" min="0" max="10000" value="100">
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Daily Spending Limit</div>
+              <div class="settings-row-desc">Maximum allowed across all purchases in a single day</div>
+            </div>
+            <div class="limit-input-group">
+              <span class="limit-currency">$</span>
+              <input class="limit-input" id="limitDaily" type="number" min="0" max="50000" value="300">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Payment Methods Section ──────────────────────────────────── -->
+        <div class="settings-section">
+          <div class="settings-section-header" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="settings-section-icon">💳</span>
+              <div>
+                <div class="settings-section-title">Payment Methods</div>
+                <div class="settings-section-sub">Cards are encrypted with a machine-specific key</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="addCardBtn" style="padding:7px 14px;font-size:0.82rem;">
+              + Add Card
+            </button>
+          </div>
+
+          <div id="cardList">
+            <p style="color:var(--text-muted);padding:20px 22px;font-size:0.85rem;">Loading...</p>
+          </div>
+        </div>
+
+        <!-- ── Site Accounts Section ───────────────────────────────────── -->
+        <div class="settings-section">
+          <div class="settings-section-header" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="settings-section-icon">🔑</span>
+              <div>
+                <div class="settings-section-title">Site Accounts</div>
+                <div class="settings-section-sub">Encrypted credentials for Amazon, DoorDash, Uber Eats, Instacart</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="addAccountBtn" style="padding:7px 14px;font-size:0.82rem;">
+              + Add Account
+            </button>
+          </div>
+
+          <div id="accountList">
+            <p style="color:var(--text-muted);padding:20px 22px;font-size:0.85rem;">Loading...</p>
+          </div>
+        </div>
+
+        <!-- ── About Section ───────────────────────────────────────────── -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <span class="settings-section-icon">ℹ️</span>
+            <div>
+              <div class="settings-section-title">About DYNK</div>
+              <div class="settings-section-sub">Phase 1 · Privacy-first AI Shopping Agent</div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Version</div>
+            </div>
+            <span style="color:var(--text-muted);font-size:0.85rem;font-family:var(--font-mono);">2.0.0-phase2</span>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">AI Model</div>
+            </div>
+            <span style="color:var(--text-muted);font-size:0.85rem;font-family:var(--font-mono);">llama-3.3-70b-versatile</span>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Data Storage</div>
+            </div>
+            <span style="color:var(--text-muted);font-size:0.85rem;">SQLite · Local only</span>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Browser Automation</div>
+            </div>
+            <span style="color:var(--success,#4ade80);font-size:0.85rem;">Playwright · Live (Phase 2)</span>
+          </div>
+        </div>
+
+        <!-- Save button -->
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <button class="btn btn-primary" id="saveSettingsBtn" style="width:auto;padding:12px 32px;">
+            Save Settings
+          </button>
+        </div>
+
+      </div><!-- /settings-main -->
+    </main>
+  </div><!-- /app-shell -->
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
